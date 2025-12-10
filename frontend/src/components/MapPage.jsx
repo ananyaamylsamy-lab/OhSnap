@@ -132,14 +132,14 @@ export default function MapPage() {
 
       // Set color based on photography style
       const styleColors = {
-        landscape: "#4CAF50",
+        landscape: "#1b5e20",
         portrait: "#FF6B6B",
         wildlife: "#8B4513",
         architecture: "#9E9E9E",
         street: "#FF9800",
         macro: "#9C27B0",
         aerial: "#00BCD4",
-        nature: "#4CAF50",
+        nature: "#1b5e20",
       };
 
       const primaryStyle = location.photographyStyles?.[0] || "landscape";
@@ -327,7 +327,7 @@ export default function MapPage() {
           <span>
             <span
               className={styles.dot}
-              style={{ backgroundColor: "#4CAF50" }}
+              style={{ backgroundColor: "#1b5e20" }}
             ></span>
             Landscape/Nature
           </span>

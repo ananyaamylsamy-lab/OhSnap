@@ -53,8 +53,11 @@ export default function FilterPanel({ onFilter, onReset }) {
       </div>
 
       <div className={styles.filterGroup}>
-        <label className={styles.label}>Difficulty</label>
+        <label htmlFor="difficulty" className={styles.label}>
+          Difficulty
+        </label>
         <select
+          id="difficulty"
           value={filters.difficulty}
           onChange={(e) => handleFilterChange("difficulty", e.target.value)}
           className={styles.select}
@@ -69,8 +72,11 @@ export default function FilterPanel({ onFilter, onReset }) {
       </div>
 
       <div className={styles.filterGroup}>
-        <label className={styles.label}>Accessibility</label>
+        <label htmlFor="accessibility" className={styles.label}>
+          Accessibility
+        </label>
         <select
+          id="accessibility"
           value={filters.accessibility}
           onChange={(e) => handleFilterChange("accessibility", e.target.value)}
           className={styles.select}
@@ -85,8 +91,11 @@ export default function FilterPanel({ onFilter, onReset }) {
       </div>
 
       <div className={styles.filterGroup}>
-        <label className={styles.label}>Best Time of Day</label>
+        <label htmlFor="timeOfDay" className={styles.label}>
+          Best Time of Day
+        </label>
         <select
+          id="timeOfDay"
           value={filters.timeOfDay}
           onChange={(e) => handleFilterChange("timeOfDay", e.target.value)}
           className={styles.select}
@@ -101,8 +110,11 @@ export default function FilterPanel({ onFilter, onReset }) {
       </div>
 
       <div className={styles.filterGroup}>
-        <label className={styles.label}>Season</label>
+        <label htmlFor="season" className={styles.label}>
+          Season
+        </label>
         <select
+          id="season"
           value={filters.season}
           onChange={(e) => handleFilterChange("season", e.target.value)}
           className={styles.select}
@@ -117,8 +129,11 @@ export default function FilterPanel({ onFilter, onReset }) {
       </div>
 
       <div className={styles.filterGroup}>
-        <label className={styles.label}>Photography Style</label>
+        <label htmlFor="style" className={styles.label}>
+          Photography Style
+        </label>
         <select
+          id="style"
           value={filters.style}
           onChange={(e) => handleFilterChange("style", e.target.value)}
           className={styles.select}
