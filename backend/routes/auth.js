@@ -76,7 +76,7 @@ router.post("/login", async (req, res) => {
     res.json({
       message: "Login successful",
       user: {
-        id: user._id.toString(),
+        userId: user._id.toString(),
         username: user.username,
         email: user.email,
       },
@@ -107,36 +107,6 @@ router.get("/me", (req, res) => {
     username: req.session.username,
     email: req.session.email || "",
   });
-});
-
-// Update profile
-router.put("/profile", async (req, res) => {
-  try {
-    if (!req.session.userId) {
-      return res.status(401).json({ error: "Not authenticated" });
-    }
-
-    const { email, bio } = req.body;
-    const users = getCollection("users");
-
-    await users.updateOne(
-      { _id: new ObjectId(req.session.userId) },
-      {
-        $set: {
-          ...(email && { email }),
-          ...(bio !== undefined && { bio }),
-          updatedAt: new Date(),
-        },
-      },
-    );
-
-    if (email) req.session.email = email;
-
-    res.json({ message: "Profile updated successfully" });
-  } catch (error) {
-    console.error("Profile update error:", error);
-    res.status(500).json({ error: "Server error" });
-  }
 });
 
 export default router;

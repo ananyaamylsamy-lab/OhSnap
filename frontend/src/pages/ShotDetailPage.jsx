@@ -160,6 +160,45 @@ function ShotDetailPage() {
           </div>
 
           <div className={styles.metadata}>
+            {/* SHOOT DETAILS - First */}
+            <div className={styles.metaSection}>
+              <h2>Shoot Details</h2>
+              <div className={styles.metaGrid}>
+                {shot.locationName && (
+                  <div className={styles.metaItem}>
+                    <span className={styles.metaLabel}>Location</span>
+                    <span className={styles.metaValue}>
+                      {shot.locationName}
+                    </span>
+                  </div>
+                )}
+                {shot.weather && (
+                  <div className={styles.metaItem}>
+                    <span className={styles.metaLabel}>Weather</span>
+                    <span className={styles.metaValue}>{shot.weather}</span>
+                  </div>
+                )}
+                <div className={styles.metaItem}>
+                  <span className={styles.metaLabel}>Date</span>
+                  <span className={styles.metaValue}>
+                    {formatDate(shot.date)}
+                  </span>
+                </div>
+                <div className={styles.metaItem}>
+                  <span className={styles.metaLabel}>Photographer</span>
+                  <span className={styles.metaValue}>{shot.username}</span>
+                </div>
+                <div className={styles.metaItem}>
+                  <span className={styles.metaLabel}>Privacy</span>
+                  <span className={styles.metaValue}>
+                    {shot.isPrivate ? "Private" : "Public"}
+                  </span>
+                </div>
+              </div>
+              <div className={styles.separator}></div>
+            </div>
+
+            {/* CAMERA SETTINGS - Second */}
             <div className={styles.metaSection}>
               <h2>Camera Settings</h2>
               <div className={styles.metaGrid}>
@@ -190,36 +229,10 @@ function ShotDetailPage() {
                   </div>
                 )}
               </div>
+              {shot.description && <div className={styles.separator}></div>}
             </div>
 
-            <div className={styles.metaSection}>
-              <h2>Shoot Details</h2>
-              <div className={styles.metaGrid}>
-                <div className={styles.metaItem}>
-                  <span className={styles.metaLabel}>Date</span>
-                  <span className={styles.metaValue}>
-                    {formatDate(shot.date)}
-                  </span>
-                </div>
-                {shot.weather && (
-                  <div className={styles.metaItem}>
-                    <span className={styles.metaLabel}>Weather</span>
-                    <span className={styles.metaValue}>{shot.weather}</span>
-                  </div>
-                )}
-                <div className={styles.metaItem}>
-                  <span className={styles.metaLabel}>Photographer</span>
-                  <span className={styles.metaValue}>{shot.username}</span>
-                </div>
-                <div className={styles.metaItem}>
-                  <span className={styles.metaLabel}>Privacy</span>
-                  <span className={styles.metaValue}>
-                    {shot.isPrivate ? "🔒 Private" : "🌐 Public"}
-                  </span>
-                </div>
-              </div>
-            </div>
-
+            {/* DESCRIPTION - Third (if exists) */}
             {shot.description && (
               <div className={styles.metaSection}>
                 <h2>Description</h2>

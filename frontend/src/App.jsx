@@ -13,7 +13,6 @@ import DashboardPage from "./pages/DashboardPage";
 import MyShotsPage from "./pages/MyShotsPage";
 import AddShotPage from "./pages/AddShotPage";
 import ShotDetailPage from "./pages/ShotDetailPage";
-import PhotographerProfilePage from "./pages/PhotographerProfilePage";
 import PropTypes from "prop-types";
 import MapPage from "./components/MapPage";
 import LocationsPage from "./pages/LocationsPage";
@@ -76,10 +75,6 @@ function App() {
                 <ShotDetailPage />
               </ProtectedRoute>
             }
-          />
-          <Route
-            path="/photographer/:userId"
-            element={<PhotographerProfilePage />}
           />
           <Route path="/locations" element={<LocationsPage />} />
           <Route

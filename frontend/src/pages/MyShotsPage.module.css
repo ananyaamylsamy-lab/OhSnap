@@ -25,13 +25,14 @@
 }
 
 .addBtn {
-  background: #5a7a63;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #5a7a63 0%, #486651 100%);
   color: white;
-  padding: 12px 24px;
-  border-radius: 5px;
   text-decoration: none;
+  border-radius: 6px;
   font-weight: 600;
-  transition: 0.3s;
+  font-size: 12px;
+  transition: all 0.3s ease;
   white-space: nowrap;
 }
 

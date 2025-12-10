@@ -9,8 +9,9 @@ import styles from "./MyShotsPage.module.css";
 function MyShotsPage() {
   const { user } = useAuth();
   const [searchTerm, setSearchTerm] = useState("");
+
   const { shots, loading, error } = useShots(
-    user?.userId ? { userId: user.userId } : {},
+    user?.userId ? { userId: user.userId } : null,
   );
 
   const stats = useMemo(() => {
@@ -67,6 +68,10 @@ function MyShotsPage() {
       shot.lens?.toLowerCase().includes(search)
     );
   });
+
+  if (!user) {
+    return <div className="loading">Loading...</div>;
+  }
 
   if (loading) {
     return <div className="loading">Loading your shots...</div>;

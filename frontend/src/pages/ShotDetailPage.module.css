@@ -1,20 +1,23 @@
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 20px;
 }
 
 .header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 30px;
+  margin-bottom: 20px;
 }
 
 .backBtn {
-  color: #667eea;
+  color: #5a7a63;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
   transition: opacity 0.3s;
 }
 
@@ -24,31 +27,34 @@
 
 .actions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
+}
+
+.editBtn,
+.deleteBtn {
+  border: none;
+  padding: 8px 16px;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
 }
 
 .editBtn {
-  background: #667eea;
+  background: #5a7a63;
   color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: 0.3s;
 }
 
 .editBtn:hover {
-  background: #5568d3;
+  background: #4a6a53;
 }
 
 .deleteBtn {
   background: #e74c3c;
   color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: 0.3s;
 }
 
 .deleteBtn:hover {
@@ -58,109 +64,131 @@
 .content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 30px;
+  gap: 20px;
+}
+
+.separator {
+  height: 1px;
+  background: #e5e5e5;
+  margin-top: 15px;
 }
 
 .gallery {
+  background: #f9f9f9;
+  border-radius: 3px;
+  padding: 15px;
+  border: 1px solid #e5e5e5;
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 10px;
 }
 
 .photo {
   width: 100%;
-  border-radius: 10px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  height: auto;
+  max-height: 500px;
+  object-fit: cover;
+  border-radius: 3px;
 }
 
 .noPhoto {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, #5a7a63 0%, #4a6a53 100%);
   color: white;
-  padding: 100px;
+  padding: 60px;
   text-align: center;
-  font-size: 3rem;
-  border-radius: 10px;
+  font-size: 2rem;
+  border-radius: 3px;
 }
 
 .details {
-  background: white;
-  border-radius: 10px;
-  padding: 30px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  background: #f9f9f9;
+  border-radius: 3px;
+  padding: 15px;
+  border: 1px solid #e5e5e5;
 }
 
 .mainInfo {
-  margin-bottom: 30px;
-  padding-bottom: 20px;
-  border-bottom: 2px solid #ecf0f1;
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e5e5e5;
 }
 
 .camera {
-  font-size: 2rem;
-  color: #2c3e50;
-  margin-bottom: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1a1a1a;
+  margin-bottom: 8px;
 }
 
 .rating {
-  font-size: 1.5rem;
+  font-size: 14px;
   color: #f39c12;
+  font-weight: 600;
 }
 
 .metadata {
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 15px;
 }
 
 .metaSection h2 {
-  color: #2c3e50;
-  font-size: 1.2rem;
-  margin-bottom: 15px;
+  margin: 0 0 10px 0;
+  font-size: 10px;
+  color: #1a1a1a;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .metaGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
 }
 
 .metaItem {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
 }
 
 .metaLabel {
-  font-size: 0.85rem;
-  color: #7f8c8d;
+  font-size: 9px;
+  color: #666;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
 }
 
 .metaValue {
-  font-size: 1.1rem;
-  color: #2c3e50;
+  font-size: 12px;
+  color: #1a1a1a;
   font-weight: 500;
 }
 
 .description {
-  color: #555;
-  line-height: 1.6;
+  color: #333;
+  line-height: 1.5;
   white-space: pre-wrap;
+  font-size: 12px;
+  margin-top: 5px;
 }
 
 .error {
   text-align: center;
   padding: 40px;
   color: #c33;
+  font-size: 12px;
 }
 
 .error a {
-  color: #667eea;
+  color: #5a7a63;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 
+/* Modal Styles */
 .modal {
   position: fixed;
   top: 0;
@@ -176,8 +204,8 @@
 
 .modalContent {
   background: white;
-  border-radius: 10px;
-  padding: 30px;
+  border-radius: 3px;
+  padding: 20px;
   max-width: 600px;
   width: 90%;
   max-height: 90vh;
@@ -188,21 +216,26 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .modalHeader h2 {
   margin: 0;
-  color: #2c3e50;
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a1a;
 }
 
 .modalClose {
   background: none;
   border: none;
-  font-size: 2rem;
+  font-size: 24px;
   cursor: pointer;
   color: #999;
   line-height: 1;
+  padding: 0;
+  width: 30px;
+  height: 30px;
 }
 
 .modalClose:hover {
@@ -212,7 +245,7 @@
 .editForm {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
 }
 
 .formGroup {
@@ -221,93 +254,104 @@
 }
 
 .formGroup label {
-  margin-bottom: 5px;
-  font-weight: 500;
-  color: #2c3e50;
+  margin-bottom: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
 }
 
 .input,
 .textarea {
-  padding: 10px;
+  padding: 8px 10px;
   border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 1rem;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: inherit;
 }
 
 .input:focus,
 .textarea:focus {
   outline: none;
-  border-color: #667eea;
+  border-color: #5a7a63;
 }
 
 .textarea {
   resize: vertical;
-  font-family: inherit;
+  min-height: 60px;
 }
 
 .formRow {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
 }
 
 .checkboxLabel {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
-  margin-top: 20px;
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
 }
 
 .checkbox {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   cursor: pointer;
 }
 
 .modalActions {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   justify-content: flex-end;
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 .cancelBtn,
-.saveBtn {
-  padding: 10px 20px;
+.saveBtn,
+.deleteConfirmBtn {
+  padding: 8px 16px;
   border: none;
-  border-radius: 5px;
+  border-radius: 3px;
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
 }
 
 .cancelBtn {
-  background: #ecf0f1;
-  color: #2c3e50;
+  background: white;
+  color: #333;
+  border: 1px solid #ddd;
 }
 
 .cancelBtn:hover {
-  background: #bdc3c7;
+  background: #f5f5f5;
 }
 
 .saveBtn {
-  background: #667eea;
+  background: #5a7a63;
   color: white;
 }
 
 .saveBtn:hover {
-  background: #5568d3;
+  background: #4a6a53;
 }
 
 .deleteWarning {
-  padding: 20px;
+  padding: 10px;
   text-align: center;
 }
 
 .deleteWarning p {
-  margin: 10px 0;
-  font-size: 1.1rem;
-  color: #2c3e50;
+  margin: 8px 0;
+  font-size: 12px;
+  color: #333;
 }
 
 .warningText {
@@ -316,11 +360,6 @@
 }
 
 .deleteConfirmBtn {
-  padding: 10px 20px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: 500;
   background: #e74c3c;
   color: white;
 }
@@ -330,13 +369,25 @@
 }
 
 @media (max-width: 768px) {
-  .content {
-    grid-template-columns: 1fr;
+  .container {
+    padding: 15px;
   }
 
   .header {
     flex-direction: column;
-    gap: 15px;
+    gap: 10px;
     align-items: flex-start;
+  }
+
+  .content {
+    grid-template-columns: 1fr;
+  }
+
+  .metaGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
   }
 }
