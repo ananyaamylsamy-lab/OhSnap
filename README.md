@@ -16,10 +16,6 @@ NUID: 002711528
 
 [View Course link](https://northeastern.instructure.com/courses/226004)
 
-## Usability Report
-
-[Report](https://docs.google.com/document/d/1IujQ7KMzOcb9jcz_LoJykwmPE5TFF4_P69oeUhN3HA0/edit?tab=t.0)
-
 ## Objective
 
 Build a collaborative photography platform where photographers discover hidden gem locations, log photo shoots with detailed camera metadata, and help the community find the best spots based on style, time of day, season, and conditions using React, Node.js, Express, and MongoDB.
@@ -73,6 +69,10 @@ Build a collaborative photography platform where photographers discover hidden g
 ## Presentation
 
 [View Presentation Slides](https://docs.google.com/presentation/d/1wYwPTzhxg-QC81eqDIFUv5eIaByD9ExLh5nAZymkYRU/edit?usp=sharing)
+
+## Usability Report
+
+[Report](https://docs.google.com/document/d/1IujQ7KMzOcb9jcz_LoJykwmPE5TFF4_P69oeUhN3HA0/edit?tab=t.0)
 
 ## Tech Stack
 
