@@ -160,7 +160,6 @@ function ShotDetailPage() {
           </div>
 
           <div className={styles.metadata}>
-            {/* SHOOT DETAILS - First */}
             <div className={styles.metaSection}>
               <h2>Shoot Details</h2>
               <div className={styles.metaGrid}>
@@ -198,7 +197,6 @@ function ShotDetailPage() {
               <div className={styles.separator}></div>
             </div>
 
-            {/* CAMERA SETTINGS - Second */}
             <div className={styles.metaSection}>
               <h2>Camera Settings</h2>
               <div className={styles.metaGrid}>
@@ -232,7 +230,6 @@ function ShotDetailPage() {
               {shot.description && <div className={styles.separator}></div>}
             </div>
 
-            {/* DESCRIPTION - Third (if exists) */}
             {shot.description && (
               <div className={styles.metaSection}>
                 <h2>Description</h2>
@@ -262,8 +259,9 @@ function ShotDetailPage() {
 
             <form onSubmit={handleEditSubmit} className={styles.editForm}>
               <div className={styles.formGroup}>
-                <label>Camera Model</label>
+                <label htmlFor="cameraModel">Camera Model</label>
                 <input
+                  id="cameraModel"
                   type="text"
                   name="cameraModel"
                   value={editFormData.cameraModel}
@@ -273,8 +271,9 @@ function ShotDetailPage() {
               </div>
 
               <div className={styles.formGroup}>
-                <label>Lens</label>
+                <label htmlFor="lens">Lens</label>
                 <input
+                  id="lens"
                   type="text"
                   name="lens"
                   value={editFormData.lens}
@@ -285,8 +284,9 @@ function ShotDetailPage() {
 
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
-                  <label>Aperture</label>
+                  <label htmlFor="aperture">Aperture</label>
                   <input
+                    id="aperture"
                     type="number"
                     step="0.1"
                     name="aperture"
@@ -297,8 +297,9 @@ function ShotDetailPage() {
                 </div>
 
                 <div className={styles.formGroup}>
-                  <label>Shutter Speed</label>
+                  <label htmlFor="shutterSpeed">Shutter Speed</label>
                   <input
+                    id="shutterSpeed"
                     type="text"
                     name="shutterSpeed"
                     value={editFormData.shutterSpeed}
@@ -308,8 +309,9 @@ function ShotDetailPage() {
                 </div>
 
                 <div className={styles.formGroup}>
-                  <label>ISO</label>
+                  <label htmlFor="iso">ISO</label>
                   <input
+                    id="iso"
                     type="number"
                     name="iso"
                     value={editFormData.iso}
@@ -320,8 +322,9 @@ function ShotDetailPage() {
               </div>
 
               <div className={styles.formGroup}>
-                <label>Weather</label>
+                <label htmlFor="weather">Weather</label>
                 <input
+                  id="weather"
                   type="text"
                   name="weather"
                   value={editFormData.weather}
@@ -331,8 +334,9 @@ function ShotDetailPage() {
               </div>
 
               <div className={styles.formGroup}>
-                <label>Description</label>
+                <label htmlFor="description">Description</label>
                 <textarea
+                  id="description"
                   name="description"
                   value={editFormData.description}
                   onChange={handleEditChange}
@@ -343,8 +347,9 @@ function ShotDetailPage() {
 
               <div className={styles.formRow}>
                 <div className={styles.formGroup}>
-                  <label>Rating (0-5)</label>
+                  <label htmlFor="rating">Rating (0-5)</label>
                   <input
+                    id="rating"
                     type="number"
                     step="0.5"
                     min="0"
@@ -357,8 +362,9 @@ function ShotDetailPage() {
                 </div>
 
                 <div className={styles.formGroup}>
-                  <label className={styles.checkboxLabel}>
+                  <label htmlFor="isPrivate" className={styles.checkboxLabel}>
                     <input
+                      id="isPrivate"
                       type="checkbox"
                       name="isPrivate"
                       checked={editFormData.isPrivate}

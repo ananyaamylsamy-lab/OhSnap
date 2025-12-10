@@ -7,7 +7,6 @@ export function useShots(filters = {}) {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // Don't fetch if filters is null (user not loaded yet)
     if (filters === null) {
       setShots([]);
       setLoading(false);

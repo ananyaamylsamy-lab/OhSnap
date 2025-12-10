@@ -11,7 +11,6 @@ async function request(endpoint, options = {}) {
   };
 
   try {
-    // ✅ FIX: Use parentheses, not backticks for fetch
     const response = await fetch(`${API_URL}${endpoint}`, config);
     const data = await response.json();
 
@@ -68,17 +67,14 @@ export const createShot = (shotData) => {
 
 export const fetchShots = (filters = {}) => {
   const query = new URLSearchParams(filters).toString();
-  // ✅ FIX: Proper function call syntax
   return request(`/shots${query ? `?${query}` : ""}`);
 };
 
 export const fetchShotById = (id) => {
-  // ✅ FIX: Proper function call syntax
   return request(`/shots/${id}`);
 };
 
 export const updateShot = (id, updates) => {
-  // ✅ FIX: Proper function call syntax
   return request(`/shots/${id}`, {
     method: "PUT",
     body: JSON.stringify(updates),
@@ -86,19 +82,16 @@ export const updateShot = (id, updates) => {
 };
 
 export const deleteShot = (id) => {
-  // ✅ FIX: Proper function call syntax
   return request(`/shots/${id}`, {
     method: "DELETE",
   });
 };
 
 export const getPhotographerStats = (userId) => {
-  // ✅ FIX: Proper function call syntax
   return request(`/shots/stats/${userId}`);
 };
 
 export const getShotsByLocation = (locationId) => {
-  // ✅ FIX: Proper function call syntax
   return request(`/shots/by-location/${locationId}`);
 };
 
@@ -112,17 +105,14 @@ export const createLocation = (locationData) => {
 
 export const fetchLocations = (filters = {}) => {
   const query = new URLSearchParams(filters).toString();
-  // ✅ FIX: Proper function call syntax
   return request(`/locations${query ? `?${query}` : ""}`);
 };
 
 export const fetchLocationById = (id) => {
-  // ✅ FIX: Proper function call syntax
   return request(`/locations/${id}`);
 };
 
 export const updateLocation = (id, updates) => {
-  // ✅ FIX: Proper function call syntax
   return request(`/locations/${id}`, {
     method: "PUT",
     body: JSON.stringify(updates),
@@ -130,7 +120,6 @@ export const updateLocation = (id, updates) => {
 };
 
 export const deleteLocation = (id) => {
-  // ✅ FIX: Proper function call syntax
   return request(`/locations/${id}`, {
     method: "DELETE",
   });

@@ -26,7 +26,12 @@ const ACCESSIBILITY_LEVELS = [
 export default function AddLocationPage() {
   const navigate = useNavigate();
   const { addLocation, loading, error } = useLocations();
-  const { suggestions, loading: geocodingLoading, geocodeAddress, selectAddress } = useGeocoding();
+  const {
+    suggestions,
+    loading: geocodingLoading,
+    geocodeAddress,
+    selectAddress,
+  } = useGeocoding();
 
   const [addressInput, setAddressInput] = useState("");
   const [formData, setFormData] = useState({
@@ -222,7 +227,7 @@ export default function AddLocationPage() {
               }}
               className={styles.input}
             />
-            
+
             {/* Suggestions Dropdown */}
             {suggestions.length > 0 && (
               <div className={styles.suggestionsList}>
@@ -231,22 +236,28 @@ export default function AddLocationPage() {
                     key={suggestion.id}
                     className={styles.suggestionItem}
                     onClick={() => {
-                      const { latitude, longitude, address } = selectAddress(suggestion);
+                      const { latitude, longitude, address } =
+                        selectAddress(suggestion);
                       setFormData((prev) => ({
                         ...prev,
                         name: suggestion.name || prev.name,
-                        city: suggestion.address?.split(',').pop()?.trim() || prev.city,
-                        coordinates: { 
-                          latitude: latitude.toString(), 
-                          longitude: longitude.toString() 
+                        city:
+                          suggestion.address?.split(",").pop()?.trim() ||
+                          prev.city,
+                        coordinates: {
+                          latitude: latitude.toString(),
+                          longitude: longitude.toString(),
                         },
                       }));
                       setAddressInput(address);
                     }}
                   >
-                    <div className={styles.suggestionName}>{suggestion.name}</div>
+                    <div className={styles.suggestionName}>
+                      {suggestion.name}
+                    </div>
                     <div className={styles.suggestionCoords}>
-                      {suggestion.latitude.toFixed(4)}, {suggestion.longitude.toFixed(4)}
+                      {suggestion.latitude.toFixed(4)},{" "}
+                      {suggestion.longitude.toFixed(4)}
                     </div>
                   </div>
                 ))}

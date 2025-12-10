@@ -4,7 +4,6 @@ import { useLocations } from "../hooks/useLocations";
 import { useAuth } from "../hooks/useAuth";
 import styles from "./LocationDetailPage.module.css";
 
-
 export default function LocationDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
