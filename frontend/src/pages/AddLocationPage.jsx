@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLocations } from "../hooks/useLocations";
+import { useGeocoding } from "../hooks/useGeocoding";
 import styles from "./AddLocationPage.module.css";
 
 const PHOTOGRAPHY_STYLES = [
@@ -25,7 +26,9 @@ const ACCESSIBILITY_LEVELS = [
 export default function AddLocationPage() {
   const navigate = useNavigate();
   const { addLocation, loading, error } = useLocations();
+  const { suggestions, loading: geocodingLoading, geocodeAddress, selectAddress } = useGeocoding();
 
+  const [addressInput, setAddressInput] = useState("");
   const [formData, setFormData] = useState({
     name: "",
     description: "",
@@ -203,8 +206,58 @@ export default function AddLocationPage() {
         </div>
 
         <div className={styles.formSection}>
-          <h2>Coordinates *</h2>
+          <h2>Location Address & Coordinates *</h2>
 
+          {/* Address Search */}
+          <div className={styles.formGroup}>
+            <label htmlFor="addressSearch">Search Address</label>
+            <input
+              id="addressSearch"
+              type="text"
+              placeholder="e.g., Golden Gate Bridge, San Francisco"
+              value={addressInput}
+              onChange={(e) => {
+                setAddressInput(e.target.value);
+                geocodeAddress(e.target.value);
+              }}
+              className={styles.input}
+            />
+            
+            {/* Suggestions Dropdown */}
+            {suggestions.length > 0 && (
+              <div className={styles.suggestionsList}>
+                {suggestions.map((suggestion) => (
+                  <div
+                    key={suggestion.id}
+                    className={styles.suggestionItem}
+                    onClick={() => {
+                      const { latitude, longitude, address } = selectAddress(suggestion);
+                      setFormData((prev) => ({
+                        ...prev,
+                        name: suggestion.name || prev.name,
+                        city: suggestion.address?.split(',').pop()?.trim() || prev.city,
+                        coordinates: { 
+                          latitude: latitude.toString(), 
+                          longitude: longitude.toString() 
+                        },
+                      }));
+                      setAddressInput(address);
+                    }}
+                  >
+                    <div className={styles.suggestionName}>{suggestion.name}</div>
+                    <div className={styles.suggestionCoords}>
+                      {suggestion.latitude.toFixed(4)}, {suggestion.longitude.toFixed(4)}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+            {geocodingLoading && (
+              <div className={styles.loadingText}>Searching...</div>
+            )}
+          </div>
+
+          {/* Manual Coordinate Input */}
           <div className={styles.coordGrid}>
             <div className={styles.formGroup}>
               <label htmlFor="latitude">Latitude</label>
